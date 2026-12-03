@@ -25,7 +25,7 @@ function App() {
             id: 2,
             title: "React Learning",
             content:
-              "Learn React components, hooks, props, state and React Router.",
+              "Learn React components, hooks and React Router.",
             category: "Study",
             date: new Date().toLocaleDateString()
           }
@@ -58,19 +58,23 @@ function App() {
   };
 
   const deleteNote = (id) => {
-    const updatedNotes = notes.filter((note) => note.id !== id);
+    const updatedNotes = notes.filter(
+      (note) => note.id !== id
+    );
 
     saveNotes(updatedNotes);
   };
 
   return (
     <div className={darkMode ? "app dark" : "app"}>
+
       <Navbar
         darkMode={darkMode}
         setDarkMode={setDarkMode}
       />
 
       <Routes>
+
         <Route
           path="/"
           element={<Home notes={notes} />}
@@ -92,7 +96,9 @@ function App() {
           path="/about"
           element={<About />}
         />
+
       </Routes>
+
     </div>
   );
 }
